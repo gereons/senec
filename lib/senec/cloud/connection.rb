@@ -93,12 +93,12 @@ module Senec
       end
 
       def lock_wallbox(system_id, wallbox_id, locked)
-        patch "#{WALLBOX_HOST}/v1/systems/#{system_id}/wallboxes/#{wallbox_id}/locked/#{locked}"
+        patch "#{WALLBOX_HOST}/wallbox/api/v1/systems/#{system_id}/wallboxes/#{wallbox_id}/locked/#{locked}"
       end
 
       def set_wallbox(system_id, wallbox_id, setting, body)
         lock_wallbox(system_id, wallbox_id, false)
-        post "#{WALLBOX_HOST}/v1/systems/#{system_id}/wallboxes/#{wallbox_id}/settings/#{setting}", body
+        post "#{WALLBOX_HOST}/wallbox/api/v1/systems/#{system_id}/wallboxes/#{wallbox_id}/settings/#{setting}", body
       end
 
       private
