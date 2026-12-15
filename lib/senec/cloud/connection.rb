@@ -248,21 +248,20 @@ module Senec
         # simplecov:enable
       end
 
-      def patch(url, default: nil)
+      def patch(url)
         ensure_token_valid!
 
-        response = oauth_token.patch(url)
-        return default unless response.status == 200
-
+        response = oauth_token.patch(url, headers: api_headers)
+        return nil unless response.status == 200
         JSON.parse(response.body)
       rescue StandardError => e
-        # :nocov:
+        # simplecov:disable
         warn "API error: #{e.message}"
-        default
-        # :nocov:
+        nil
+        # simplecov:enable
       end
 
-      def post(url, data, default: nil)
+      def post(url, data)
         ensure_token_valid!
 
         response = oauth_token.post(
